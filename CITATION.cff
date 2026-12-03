@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this map, code or data, please cite it as below."
+title: "Nebraska's newly plowed grassland, and the soil carbon on it"
+type: software
+authors:
+  - family-names: Airori
+    given-names: Aldi
+version: 0.2.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/aairori2/nebraska-soc-pressure"
+url: "https://aairori2.github.io/nebraska-soc-pressure/"
+abstract: >-
+  Interactive county map of Nebraska showing grassland and pasture converted
+  to cropland between 2016 and 2024 (Annual NLCD) and the soil organic carbon
+  stock, 0-30 cm, on that converted land (SOLUS100), built in Google Earth Engine
+  from public data only.
+keywords:
+  - soil organic carbon
+  - grassland conversion
+  - land use change
+  - Nebraska
+  - Google Earth Engine
+  - SOLUS100
+  - Annual NLCD
+  - digital soil mapping

@@ -1,12 +1,22 @@
 # Nebraska's newly plowed grassland, and the soil carbon on it
 
-An interactive county map of Nebraska showing how much grassland and pasture was converted to cropland between 2016 and 2024, and how much soil organic carbon (0–30 cm) sits on that converted land.
+**How much grassland did Nebraska plow up between 2016 and 2024, and how much soil carbon sits on that land?** An interactive county map built entirely from public data (SOLUS100 soil carbon × Annual NLCD land cover) in Google Earth Engine.
 
-**All inputs are public; no university or lab data is used.**
+[![Live map](https://img.shields.io/badge/live%20map-GitHub%20Pages-2e7d32)](https://aairori2.github.io/nebraska-soc-pressure/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aairori2/nebraska-soc-pressure/blob/main/notebooks/nebraska_soc_conversion.ipynb)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
+[![Earth Engine](https://img.shields.io/badge/Google-Earth%20Engine-4285F4)](https://earthengine.google.com/)
+
+**Live map:** https://aairori2.github.io/nebraska-soc-pressure/
+
+All inputs are public; no university or lab data is used.
 
 > **What this map does and does not show.** It shows soil carbon *exposed* to conversion, not carbon *lost*. No public dataset measures how Nebraska's soil carbon has changed over time, so the map combines a current soil carbon map with a record of where the plow went.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aairori2/nebraska-soc-pressure/blob/main/notebooks/nebraska_soc_conversion.ipynb)
+## Contents
+
+[Results](#results-v020-exported-2026-12-03) · [Why this project](#why-this-project) · [What the map shows](#what-the-map-shows) · [How it works](#how-it-works-no-modelling) · [Reproduce it](#reproduce-it) · [Repository layout](#repository-layout) · [Limits](#limits) · [Roadmap](#roadmap) · [Cite](#how-to-cite)
 
 ## Results (v0.2.0, exported 2026-12-03)
 
@@ -31,7 +41,7 @@ FAO's *Status of the World's Soil Resources 2026* names erosion as the most seve
 
 ## What the map shows
 
-Open `index.html` (or the GitHub Pages site). For each of the 93 counties:
+Open the [live map](https://aairori2.github.io/nebraska-soc-pressure/), or `index.html` locally. For each of the 93 counties:
 
 | Measure | Meaning | Unit |
 |---|---|---|
@@ -79,6 +89,7 @@ nebraska-soc-pressure/
 │   ├── data_sources.md             every dataset, publisher, ID, storage scale
 │   └── roadmap.md                  where the project goes next
 ├── CHANGELOG.md                    versions and corrections of record
+├── CITATION.cff                    how to cite this repository
 └── LICENSE
 ```
 
@@ -100,6 +111,12 @@ USDA-NRCS (SOLUS100), U.S. Geological Survey (Annual NLCD), Awesome GEE Communit
 ## Author
 
 Aldi Airori, soil scientist, Lincoln, Nebraska.
+
+## How to cite
+
+Use GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)), or:
+
+> Airori, A. (2026). *Nebraska's newly plowed grassland, and the soil carbon on it* (v0.2.0) [Software and data]. https://github.com/aairori2/nebraska-soc-pressure
 
 ## Licence
 
