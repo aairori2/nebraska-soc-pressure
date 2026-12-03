@@ -47,8 +47,8 @@ h2{font-size:20px;font-weight:600;margin:0 0 10px}
 .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
 .leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .leg i{width:16px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
-.tip{position:fixed;pointer-events:none;z-index:5;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);max-width:260px;opacity:0;transition:opacity .12s}
-.tip b{font-size:15px}.tip .k{color:var(--mute)}
+.tip{position:fixed;pointer-events:none;z-index:5;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);max-width:300px;opacity:0;transition:opacity .12s}
+.tip b{font-size:15px}.tip .k{color:var(--mute)}.tip .n{white-space:nowrap}
 .spark{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:6px}
 .spark div{flex:1;background:#cc9f2f;border-radius:2px 2px 0 0;min-height:1px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,36px)}
@@ -72,8 +72,8 @@ a{color:var(--acc)}
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
 <h1>Nebraska's newly plowed grassland, and the soil carbon on it</h1>
-<p class="lede">Grassland and pasture converted to cropland in each county, and the soil organic carbon (0–30 cm) on that land. This maps carbon <em>exposed</em> to conversion, not measured loss: no public dataset tracks Nebraska's soil carbon over time.</p>
-<span class="state" id="state">No data loaded yet: run the Earth Engine script, then load its CSV below</span>
+<p class="lede">Grassland and pasture converted to cropland in each county from 2016 to 2024, and the soil organic carbon (0–30 cm) on that land. This maps carbon <em>exposed</em> to conversion, not measured loss: no public dataset tracks Nebraska's soil carbon over time.</p>
+<span class="state" id="state">Loading county data…</span>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -86,10 +86,17 @@ a{color:var(--acc)}
       <button data-m="stock" aria-pressed="false">Soil carbon stock</button>
     </div>
     <div>
+      <div class="lab">Pixels with low land-cover confidence</div>
+      <div class="seg" role="group" aria-label="Land-cover confidence" style="margin-top:6px">
+        <button data-s="c50" aria-pressed="true">Excluded (conservative)</button>
+        <button data-s="c0" aria-pressed="false">Included (upper bound)</button>
+      </div>
+    </div>
+    <div>
       <div class="lab" id="yrlab">Converted from 2016 through</div>
       <div class="yr"><input id="yr" type="range" min="2016" max="2023" step="1" value="2023" aria-label="Conversion year"><output id="yrout">2023</output><button class="btn" id="play" type="button">Play</button></div>
     </div>
-    <div><div class="big" id="big">–</div><div class="lab" id="biglab"></div></div>
+    <div><div class="big" id="big">–</div><div class="lab" id="biglab"></div><div class="lab" id="bigalt" style="margin-top:4px"></div></div>
     <div><div class="lab" id="toplab">Top counties</div><div class="rows" id="top"></div></div>
     <div><div class="leg" id="leg"></div><div class="lab" id="legunit" style="margin-top:4px"></div></div>
   </div>
@@ -101,12 +108,12 @@ a{color:var(--acc)}
     <h2>Load your Earth Engine export</h2>
     <ol>
       <li>Run the Colab notebook (<code>notebooks/nebraska_soc_conversion.ipynb</code>) or the Code Editor script (<code>gee/nebraska_soc_conversion.js</code>) and start the export.</li>
-      <li>Download <code>nebraska_soc_conversion.csv</code> from Google Drive.</li>
-      <li>Drop it here, or choose it below. For GitHub Pages, save it as <code>data/nebraska_soc_conversion.csv</code> next to this page and it loads on its own.</li>
+      <li>Download <code>nebraska_soc_conversion.csv</code> (confidence ≥ 50) and <code>nebraska_soc_conversion_conf0.csv</code> (no cutoff) from Google Drive.</li>
+      <li>Drop one or both here, or choose them below. For GitHub Pages, keep them in <code>data/</code> next to this page and they load on their own.</li>
     </ol>
     <div class="acts">
-      <label class="btn" for="file" style="display:inline-flex;align-items:center">Choose CSV…</label>
-      <input id="file" type="file" accept=".csv,.json,.geojson" hidden>
+      <label class="btn" for="file" style="display:inline-flex;align-items:center">Choose CSVs…</label>
+      <input id="file" type="file" accept=".csv,.json,.geojson" multiple hidden>
       <button class="btn" id="sample" type="button">Preview with sample values</button>
     </div>
     <p class="lab" style="margin:10px 0 0">Sample values are made up, only for checking the layout.</p>
@@ -114,9 +121,10 @@ a{color:var(--acc)}
   <div class="notes">
     <h2>How it's built</h2>
     <ul>
-      <li><strong>Soil carbon stock:</strong> <a href="https://developers.google.com/earth-engine/datasets/catalog/USDA_SOLUS100_V0">SOLUS100</a> soil organic carbon (%) × bulk density × depth, integrated over the 0, 5, 15 and 30 cm predictions. No rock-fragment correction (not in SOLUS100).</li>
-      <li><strong>Conversion:</strong> <a href="https://gee-community-catalog.org/projects/annual_nlcd/">Annual NLCD</a> pixels that were grassland/herbaceous or pasture/hay in 2013–2015 and stayed in cultivated crops for at least two years through 2024. The year shown is when cropping began.</li>
-      <li><strong>Carbon on plowed land:</strong> the SOLUS stock summed over converted pixels. SOLUS reflects recent conditions, so this is an exposure estimate with no uncertainty attached yet.</li>
+      <li><strong>Soil carbon stock:</strong> <a href="https://developers.google.com/earth-engine/datasets/catalog/USDA_SOLUS100_V0">SOLUS100</a> soil organic carbon (%) × fine-earth bulk density × (1 − rock fragments) × depth, integrated over the 0, 5, 15 and 30 cm predictions.</li>
+      <li><strong>Conversion:</strong> <a href="https://gee-community-catalog.org/projects/annual_nlcd/">Annual NLCD</a> pixels that were grassland/herbaceous or pasture/hay in 2013–2015 and stayed in cultivated crops for at least two years through 2025. The year shown is when cropping began.</li>
+      <li><strong>Range:</strong> the conservative layer drops pixels whose land-cover confidence was below 50 in 2015 or 2024 (the latest confidence year); the upper bound keeps them. Statewide the two differ by about a factor of two.</li>
+      <li><strong>Carbon on plowed land:</strong> the SOLUS stock summed over converted pixels. SOLUS reflects recent conditions, so this is carbon exposed to conversion, not carbon lost.</li>
       <li><strong>Context:</strong> FAO's <a href="https://www.fao.org/global-soil-partnership/resources/news/details/fao-at-cop17--new-report-warns-soil-degradation-worsening-as-adoption-of-proven-solutions-lags/en">Status of the World's Soil Resources 2026</a>; prior US work by <a href="https://www.doi.org/10.1088/1748-9326/AB0399">Spawn, Lark &amp; Gibbs (2019)</a>.</li>
     </ul>
   </div>
@@ -124,7 +132,7 @@ a{color:var(--acc)}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <details id="tbl"><summary>Table of all counties</summary>
-    <div class="scroll"><table><thead><tr><th data-k="n">County</th><th data-k="stock">SOC stock (Mg C/ha)</th><th data-k="ha">Area plowed (ha)</th><th data-k="mg">Carbon on plowed land (Mg C)</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th data-k="n">County</th><th data-k="stock">SOC stock (Mg C/ha)</th><th data-k="ha">Area plowed, conservative (ha)</th><th data-k="ha0">Area plowed, upper bound (ha)</th><th data-k="mg">Carbon on plowed land, conservative (Mg C)</th><th data-k="mg0">Carbon on plowed land, upper bound (Mg C)</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
 </div></section>
 
@@ -145,7 +153,9 @@ const M = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = v => v >= 1e6 ? (v/1e6).toFixed(2)+' million' : Math.round(v).toLocaleString('en-US');
-let data = null, years = [2016,2017,2018,2019,2020,2021,2022,2023], metric = 'mg', year = 2023, timer = null, sortK = 'mg';
+let data = null, years = [2016,2017,2018,2019,2020,2021,2022,2023,2024], metric = 'mg', year = 2024, timer = null, sortK = 'mg';
+const sets = {c50:null, c0:null}; let src = 'c50', picked = false;
+const SRC = {c50:'conservative (confidence ≥ 50)', c0:'upper bound (no confidence cutoff)'};
 
 // ---- projection
 const K = Math.cos(41.5*Math.PI/180);
@@ -166,8 +176,8 @@ function draw(){
 const ro = new ResizeObserver(draw); ro.observe($('fig'));
 
 // ---- values
-function val(id, m, y){
-  const r = data && data.get(id); if (!r) return null;
+function val(id, m, y, ds = data){
+  const r = ds && ds.get(id); if (!r) return null;
   if (m === 'stock') return r.stock;
   let t = 0; for (const yy of years) if (yy <= y) t += (r[m][yy] || 0); return t;
 }
@@ -198,7 +208,7 @@ function paint(){
   $('leg').innerHTML = lg; $('legunit').textContent = M[metric].unit;
   // big number + top list
   const list = COUNTIES.map((c,i) => ({n:c.n, v:vals[i]})).filter(d => d.v != null);
-  if (!list.length) { $('big').textContent = '–'; $('biglab').textContent = 'No data loaded'; $('top').innerHTML = ''; renderTable(); return; }
+  if (!list.length) { $('big').textContent = '–'; $('biglab').textContent = 'No data loaded'; $('bigalt').textContent = ''; $('top').innerHTML = ''; renderTable(); return; }
   if (metric === 'stock') {
     const s = list.map(d => d.v).sort((a,b) => a-b);
     $('big').textContent = s[Math.floor(s.length/2)].toFixed(1)+' Mg C/ha';
@@ -206,17 +216,23 @@ function paint(){
   } else {
     const t = list.reduce((a,d) => a+d.v, 0);
     $('big').textContent = fmt(t) + (metric === 'mg' ? ' Mg C' : ' ha');
-    $('biglab').textContent = (metric === 'mg' ? 'Statewide carbon on land plowed ' : 'Statewide grassland and pasture plowed ') + '2016–' + year;
+    $('biglab').textContent = (metric === 'mg' ? 'Statewide carbon on land plowed ' : 'Statewide grassland and pasture plowed ') + years[0] + '–' + year + ', ' + SRC[src];
   }
+  const other = src === 'c50' ? 'c0' : 'c50';
+  if (metric !== 'stock' && sets[other]) {
+    const t2 = COUNTIES.reduce((a,c) => a + (val(c.id, metric, year, sets[other]) || 0), 0);
+    $('bigalt').textContent = (other === 'c0' ? 'Upper bound, no confidence cutoff: ' : 'Conservative, confidence ≥ 50: ') + fmt(t2) + (metric === 'mg' ? ' Mg C' : ' ha');
+  } else $('bigalt').textContent = '';
   list.sort((a,b) => b.v-a.v); const top = list.slice(0,5), mx = top[0].v || 1;
   $('top').innerHTML = top.map(d => `<div class="row"><span>${esc(d.n)}</span><div class="bar" style="width:${(d.v/mx*100).toFixed(1)}%"></div><span>${esc(metric==='stock'?d.v.toFixed(1):fmt(d.v))}</span></div>`).join('');
   renderTable();
 }
 function renderTable(){
-  if (!data) { $('tb').innerHTML = '<tr><td colspan="4">No data loaded</td></tr>'; return; }
-  const rows = COUNTIES.map(c => ({n:c.n, stock:val(c.id,'stock'), ha:val(c.id,'ha',year), mg:val(c.id,'mg',year)}));
+  if (!sets.c50 && !sets.c0) { $('tb').innerHTML = '<tr><td colspan="6">No data loaded</td></tr>'; return; }
+  const any = sets.c50 || sets.c0;
+  const rows = COUNTIES.map(c => ({n:c.n, stock:val(c.id,'stock',year,any), ha:val(c.id,'ha',year,sets.c50), mg:val(c.id,'mg',year,sets.c50), ha0:val(c.id,'ha',year,sets.c0), mg0:val(c.id,'mg',year,sets.c0)}));
   rows.sort((a,b) => sortK === 'n' ? a.n.localeCompare(b.n) : (b[sortK]??-1)-(a[sortK]??-1));
-  $('tb').innerHTML = rows.map(r => `<tr><td>${esc(r.n)}</td><td>${r.stock==null?'–':r.stock.toFixed(1)}</td><td>${r.ha==null?'–':fmt(r.ha)}</td><td>${r.mg==null?'–':fmt(r.mg)}</td></tr>`).join('');
+  $('tb').innerHTML = rows.map(r => `<tr><td>${esc(r.n)}</td><td>${r.stock==null?'–':r.stock.toFixed(1)}</td><td>${r.ha==null?'–':fmt(r.ha)}</td><td>${r.ha0==null?'–':fmt(r.ha0)}</td><td>${r.mg==null?'–':fmt(r.mg)}</td><td>${r.mg0==null?'–':fmt(r.mg0)}</td></tr>`).join('');
 }
 
 // ---- tooltip
@@ -226,10 +242,13 @@ function showTip(p, x, y){
   let h = `<b>${esc(c.n)} County</b>`;
   if (r) {
     const ha = val(c.id,'ha',year), mg = val(c.id,'mg',year), per = years.map(yy => r.ha[yy] || 0), mx = Math.max(...per) || 1;
-    h += `<div><span class="k">SOC stock:</span> ${r.stock==null?'–':r.stock.toFixed(1)+' Mg C/ha'}</div>
-      <div><span class="k">Plowed 2016–${year}:</span> ${fmt(ha)} ha</div>
-      <div><span class="k">Carbon on it:</span> ${fmt(mg)} Mg C</div>
-      <div><span class="k">Was grassland / pasture:</span> ${fmt(r.grass)} / ${fmt(r.pasture)} ha</div>
+    const o = src === 'c50' ? 'c0' : 'c50';
+    const alt = sets[o] ? `<div class="k" style="font-size:13px">${o === 'c0' ? 'Upper bound' : 'Conservative'}: <span class="n">${fmt(val(c.id,'ha',year,sets[o]))} ha</span>, <span class="n">${fmt(val(c.id,'mg',year,sets[o]))} Mg C</span></div>` : '';
+    h += `<div><span class="k">SOC stock:</span> <span class="n">${r.stock==null?'–':r.stock.toFixed(1)+' Mg C/ha'}</span></div>
+      <div><span class="k">Plowed ${years[0]}–${year}:</span> <span class="n">${fmt(ha)} ha</span></div>
+      <div><span class="k">Carbon on it:</span> <span class="n">${fmt(mg)} Mg C</span></div>
+      ${alt}
+      <div><span class="k">Was grassland / pasture:</span> <span class="n">${fmt(r.grass)} / ${fmt(r.pasture)} ha</span></div>
       <div class="spark" aria-hidden="true">${per.map(v => `<div style="height:${(v/mx*100).toFixed(0)}%"></div>`).join('')}</div>
       <div class="k" style="font-size:12px">Hectares plowed per year, ${years[0]}–${years[years.length-1]}</div>`;
   } else h += '<div class="k">No data loaded</div>';
@@ -244,11 +263,17 @@ $('map').addEventListener('focusin', e => { if (e.target.tagName === 'path') { c
 $('map').addEventListener('focusout', () => { tip.style.opacity = 0; });
 
 // ---- controls
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
   metric = b.dataset.m;
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   $('yr').disabled = !M[metric].yr; $('play').disabled = !M[metric].yr;
   $('yrlab').textContent = M[metric].yr ? 'Converted from 2016 through' : 'Stock does not change with the year';
+  paint();
+}));
+document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+  if (!sets[b.dataset.s]) { $('state').textContent = 'That file is not loaded yet: load ' + (b.dataset.s === 'c0' ? 'nebraska_soc_conversion_conf0.csv' : 'nebraska_soc_conversion.csv'); return; }
+  src = b.dataset.s; data = sets[src]; picked = true;
+  document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   paint();
 }));
 $('yr').addEventListener('input', e => { year = +e.target.value; $('yrout').textContent = year; paint(); });
@@ -266,17 +291,22 @@ function setYears(ys){
   years = ys.sort((a,b) => a-b); year = years[years.length-1];
   Object.assign($('yr'), {min:years[0], max:year, value:year}); $('yrout').textContent = year;
 }
-function ingest(rows, label, sample){
-  const ys = new Set(); data = new Map();
+function ingest(rows, label, sample, key = 'c50'){
+  const ys = new Set(); const map = new Map();
   for (const r of rows) {
     const id = String(r.GEOID ?? r.geoid ?? '').padStart(5,'0'); if (!id.startsWith('31')) continue;
     const o = {stock: r.soc_stock_mean === '' || r.soc_stock_mean == null ? null : +r.soc_stock_mean, ha:{}, mg:{}, grass:+r.ha_grass||0, pasture:+r.ha_pasture||0};
     for (const k in r) { const m = /^(ha|mg)_(\d{4})$/.exec(k); if (m) { o[m[1]][+m[2]] = +r[k] || 0; ys.add(+m[2]); } }
-    data.set(id, o);
+    map.set(id, o);
   }
-  if (!data.size) { $('state').textContent = 'That file has no Nebraska GEOID rows'; data = null; return; }
+  if (!map.size) { $('state').textContent = 'That file has no Nebraska GEOID rows'; return; }
+  sets[key] = map;
+  if (!picked) src = sets.c50 ? 'c50' : key;
+  data = sets[src];
+  document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.s === src)));
   setYears([...ys]);
-  $('state').textContent = label; $('state').classList.toggle('sample', !!sample);
+  $('state').textContent = sample ? label : 'Loaded: ' + ['c50','c0'].filter(k => sets[k]).map(k => SRC[k]).join(' and ');
+  $('state').classList.toggle('sample', !!sample);
   paint();
 }
 function parseCSV(t){
@@ -296,14 +326,14 @@ function readFile(file){
     let rows;
     if (/\.(geo)?json$/i.test(file.name)) rows = (JSON.parse(t).features || []).map(f => f.properties || {});
     else rows = parseCSV(t);
-    ingest(rows, 'Loaded: ' + file.name, false);
+    ingest(rows, 'Loaded: ' + file.name, false, /conf0/i.test(file.name) ? 'c0' : 'c50');
   }).catch(() => { $('state').textContent = 'Could not read that file'; });
 }
-$('file').addEventListener('change', e => { if (e.target.files[0]) readFile(e.target.files[0]); });
+$('file').addEventListener('change', e => { for (const f of e.target.files) readFile(f); });
 const drop = $('drop');
 ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => { if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+drop.addEventListener('drop', e => { for (const f of e.dataTransfer.files) readFile(f); });
 $('sample').addEventListener('click', () => {
   let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
   const rows = COUNTIES.map(c => {
@@ -311,12 +341,17 @@ $('sample').addEventListener('click', () => {
     const east = (lon/n + 104) / 8.5;
     const r = {GEOID:c.id, soc_stock_mean:(28 + 45*east + 8*rnd()).toFixed(1)};
     let g = 0, p = 0;
-    for (let y = 2016; y <= 2023; y++) { const h = Math.round(rnd()**2 * 900 * (0.4 + Math.sin(east*3)**2)); r['ha_'+y] = h; r['mg_'+y] = h*(+r.soc_stock_mean); g += h*0.6; p += h*0.4; }
+    for (let y = 2016; y <= 2024; y++) { const h = Math.round(rnd()**2 * 900 * (0.4 + Math.sin(east*3)**2)); r['ha_'+y] = h; r['mg_'+y] = h*(+r.soc_stock_mean); g += h*0.6; p += h*0.4; }
     r.ha_grass = g; r.ha_pasture = p; return r;
   });
-  ingest(rows, 'Sample values: made up for layout checking, not real data', true);
+  ingest(rows, 'Sample values: made up for layout checking, not real data', true, 'c50');
+  const up = rows.map(r => { const o = {...r}; for (const k in o) if (/^(ha|mg)_/.test(k) || k === 'ha_grass' || k === 'ha_pasture') o[k] = +o[k] * 2.1; return o; });
+  ingest(up, 'Sample values: made up for layout checking, not real data', true, 'c0');
 });
-fetch('data/nebraska_soc_conversion.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => ingest(parseCSV(t), 'Loaded: data/nebraska_soc_conversion.csv', false)).catch(() => {});
+let pending = 2;
+const done = () => { if (--pending === 0 && !sets.c50 && !sets.c0) $('state').textContent = 'No data loaded yet: run the notebook, then load its CSVs below'; };
+[['data/nebraska_soc_conversion.csv','c50'],['data/nebraska_soc_conversion_conf0.csv','c0']].forEach(([u,k]) =>
+  fetch(u).then(r => r.ok ? r.text() : Promise.reject()).then(t => ingest(parseCSV(t), u, false, k)).catch(() => {}).finally(done));
 renderTable();
 }
 </script>

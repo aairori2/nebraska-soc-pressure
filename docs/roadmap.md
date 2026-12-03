@@ -1,20 +1,23 @@
 # Roadmap
 
-## v0.1 — Simple overlay (this version)
+## v0.1–0.2 — Simple overlay (done)
 
 - [x] Earth Engine script and Colab notebook: SOLUS stock × Annual NLCD conversion, per county
 - [x] Interactive county map with year slider
 - [x] Documentation: method, data sources, context
-- [ ] Run the export and commit `data/nebraska_soc_conversion.csv`
+- [x] Run the export and commit the county CSVs
+- [x] Report totals at confidence cutoff 0 and 50 (map toggle and README table)
+- [x] Rock-fragment correction
+- [x] Extend land cover to 2025
 - [ ] Turn on GitHub Pages and add a map screenshot to the README
-- [ ] Report totals at confidence cutoff 0 and 50
 
-## v0.2 — Robustness
+## v0.3 — Robustness
 
-- [ ] Extend to 2025 when it reaches the Earth Engine catalog
+- [ ] Switch the confidence check to 2025 when it reaches Earth Engine
 - [ ] Compare the conversion rule with Lark et al.'s 2008–2016 maps (pixel agreement, county totals)
 - [ ] Check state totals against WWF Plowprint where Nebraska figures are reported
 - [ ] Label the crop that replaced each converted pixel (Cropland Data Layer)
+- [ ] Use SOLUS 95% limits to show how stock uncertainty affects county totals
 
 ## v1.0 — Validated soil carbon model
 

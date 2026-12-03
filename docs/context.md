@@ -26,6 +26,6 @@ The summary's US figures come from individual papers. Only figures traced to a p
 
 ## Prior work this revisits
 
-Spawn, Lark & Gibbs (2019) combined 2008–2012 cropland expansion maps with soil carbon maps to estimate emissions from US cropland expansion, and found grassland conversion was the main source. This project asks the same kind of question for one state, with a newer soil carbon map (SOLUS100), a newer conversion window (2016–2023) and, in later versions, a validated uncertainty range.
+Spawn, Lark & Gibbs (2019) combined 2008–2012 cropland expansion maps with soil carbon maps to estimate emissions from US cropland expansion, and found grassland conversion was the main source. This project asks the same kind of question for one state, with a newer soil carbon map (SOLUS100), a newer conversion window (2016–2024) and, in later versions, a validated uncertainty range.
 
 - https://doi.org/10.1088/1748-9326/ab0399
