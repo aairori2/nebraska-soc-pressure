@@ -21,3 +21,6 @@ raw/
 *.zip
 *.log
 .env
+
+# Derived layers, rebuilt by scripts/
+outputs/
