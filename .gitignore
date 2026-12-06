@@ -15,6 +15,7 @@ venv/
 Thumbs.db
 
 # Large or private files never belong here
+raw/
 *.tif
 *.tiff
 *.zip
