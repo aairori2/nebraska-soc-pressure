@@ -1,0 +1,8 @@
+# Direct dependencies, pinned from the project .venv (Python 3.14).
+# GDAL 3.12 command-line tools are also needed for scripts/0*_*.sh (system install).
+earthengine-api==1.7.55
+geemap==0.39.0
+geopandas==1.2.1
+matplotlib==3.11.2
+pandas==3.1.2
+rasterio==1.5.2
