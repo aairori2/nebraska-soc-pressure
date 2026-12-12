@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nebraska converted grassland: 30 m field map</title>
+<title>Nebraska converted grassland: 30 m field map (preliminary)</title>
 <meta name="description" content="Field-scale (30 m) map of Nebraska grassland and pasture converted to cropland, 2016-2024, with county totals of the soil organic carbon (0-30 cm) on that land. Public data: Annual NLCD, SOLUS100, Census TIGER.">
 <meta name="author" content="Aldi Airori">
 <meta property="og:title" content="Nebraska's converted grassland, field by field">
 <meta property="og:description" content="Every 30 m pixel of Nebraska grassland or pasture converted to cropland, 2016-2024, and the soil carbon exposed on that land.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://aairori2.github.io/nebraska-soc-pressure/figures/map_preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://aairori2.github.io/nebraska-soc-pressure/map.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,6 +45,7 @@ font:12px "IBM Plex Sans",sans-serif;cursor:pointer}
 .theme:hover{color:var(--ink);border-color:var(--strong)}
 .kicker{margin:0;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 h1{margin:6px 0 8px;font-size:20px;line-height:1.25;font-weight:600}
+.prelim{display:inline-block;border:1px solid var(--strong);border-radius:4px;padding:1px 6px;margin-right:4px;color:var(--ink);font-weight:600}
 .lede{margin:0;color:var(--mute)}
 .lede strong{color:var(--ink);font-weight:500}
 section{border-top:1px solid var(--line);padding-top:14px}
@@ -112,10 +117,11 @@ box-shadow:none;font-size:13px;padding:5px 8px}
 <div class="app">
 <aside id="panel" aria-label="Map controls and figures">
   <header>
-    <div class="top"><p class="kicker">Nebraska · converted 2016–2024 · 30 m</p>
+    <div class="top"><p class="kicker"><span class="prelim">Preliminary</span> Nebraska · 2016–2024 · 30 m</p>
     <button class="theme" id="theme" aria-label="Switch colour theme">Dark</button></div>
     <h1>Grassland converted to cropland, and the soil carbon on it</h1>
     <p class="lede">Every 30 m pixel of grassland or pasture that became cropland and stayed cropped, with the soil organic carbon (0–30 cm) on that land. This is carbon <strong>exposed</strong> to conversion, not measured loss.</p>
+    <p class="note" id="range"></p>
     <p class="state" id="status">Loading data…</p>
   </header>
 
@@ -146,7 +152,8 @@ box-shadow:none;font-size:13px;padding:5px 8px}
   </section>
 
   <section aria-labelledby="fld-lab">
-    <p class="lab" id="fld-lab">Fields (zoom in) · year converted</p>
+    <p class="lab" id="fld-lab">Detected conversion year (not a trend; see <a href="about.html#limitations">Limitations</a>)</p>
+    <p class="note" style="margin-top:0">Colours the fields you see when you zoom in.</p>
     <div class="legend" id="field-legend"></div>
     <div class="years" id="years" role="group" aria-label="Show one conversion year"></div>
   </section>
@@ -166,10 +173,10 @@ box-shadow:none;font-size:13px;padding:5px 8px}
   </section>
 
   <footer>
-    <p><strong style="color:var(--ink);font-weight:500">Method.</strong> SOC stock 0–30 cm from SOLUS100 (USDA-NRCS, 100 m); conversion from USGS Annual NLCD (30 m): grassland or pasture in 2013–2015, then continuously cropped from the conversion year through 2025, at least two years. No modelling; every number is a sum or product of published layers. <a href="https://github.com/aairori2/nebraska-soc-pressure/blob/main/docs/methods.md">Full method</a>.</p>
-    <p><strong style="color:var(--ink);font-weight:500">Caveats.</strong> Land-cover confidence is uncalibrated, hence two runs. Stocks are SOLUS predictions, not measurements. Boundary pixels can differ slightly between the map and county totals (&lt; 0.1 %).</p>
-    <p><strong style="color:var(--ink);font-weight:500">Data.</strong> <a href="data/nebraska_soc_conversion.csv">County CSV, conservative</a> · <a href="data/nebraska_soc_conversion_conf0.csv">upper bound</a> · <a href="https://github.com/aairori2/nebraska-soc-pressure/blob/main/docs/data_sources.md">Sources</a> · <a href="index.html">County dashboard</a></p>
-    <p>Aldi Airori · <a href="https://github.com/aairori2/nebraska-soc-pressure">Repository</a></p>
+    <p><strong style="color:var(--ink);font-weight:500">Method.</strong> SOC stock 0–30 cm from SOLUS100 (USDA-NRCS, 100 m); conversion from USGS Annual NLCD (30 m): grassland or pasture in 2013–2015, then continuously cropped from the conversion year through 2025, at least two years. No modelling; every number is a sum or product of published layers. <a href="about.html#method">Full method</a>.</p>
+    <p><strong style="color:var(--ink);font-weight:500">Caveats.</strong> Land-cover confidence is uncalibrated, hence two runs. Stocks are SOLUS predictions, not measurements. Boundary pixels can differ slightly between the map and county totals (&lt; 0.1 %). <a href="about.html#limitations">Limitations</a>.</p>
+    <p><strong style="color:var(--ink);font-weight:500">Data.</strong> <a href="data/nebraska_soc_conversion.csv">County CSV, conservative</a> · <a href="data/nebraska_soc_conversion_conf0.csv">upper bound</a> · <a href="about.html#sources">Sources</a> · <a href="index.html">County dashboard</a></p>
+    <p>Preliminary proof of concept · Aldi Airori</p>
   </footer>
 </aside>
 
@@ -250,6 +257,9 @@ for (const run of ['c50', 'c0']) {
   $('k-' + run + '-ha').textContent = fmt(T[run].ha);
   $('k-' + run + '-tg').textContent = fmt(T[run].mg / 1e6, 2);
 }
+const to100 = v => fmt(Math.round(v / 100) * 100);
+$('range').innerHTML = `Range: <span class="num">${to100(T.c50.ha)}–${to100(T.c0.ha)}</span> ha and ` +
+  `<span class="num">${fmt(T.c50.mg / 1e6, 1)}–${fmt(T.c0.mg / 1e6, 1)}</span> million tonnes of soil carbon (0–30 cm).`;
 function updateDensityNote() {
   const t = T[S.run];
   $('k-dens').innerHTML = `Average stock on converted land: <span class="num">${fmt(t.mg / t.ha, 1)}</span> Mg C/ha ` +
