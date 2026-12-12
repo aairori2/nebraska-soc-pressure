@@ -2,6 +2,25 @@
 
 Running record of what was done and found in this project, newest first.
 
+## 2026-12-11: Map page prepared for publishing
+
+**`map.html`.** "Preliminary" label; range line (63,800–128,700 ha, 2.8–6.0 million tonnes of soil
+carbon, 0–30 cm) computed from the CSVs; years labelled as detected conversion year, not a trend;
+links to Limitations. Repository links replaced by on-site links. No change to method or numbers.
+
+**`about.html` (new)** holds limitations, method and sources, built from `docs/limitations.md` and
+`docs/methods.md` by `scripts/04_about_page.py`. Rerun the script after editing either document,
+including when the spot-check result is added. **`figures/map_preview.png` (new)** is the link-preview
+image (`scripts/05_preview_image.py`).
+
+**Checks.** Script syntax, local links and anchors pass. Not yet viewed in a browser.
+
+## 2026-12-07: Dependencies and spot-check sample
+
+`requirements.txt` added, pinned from `.venv`. `scripts/spotcheck_sample.py` drew 50 points (25 per
+stratum, seed 2026) from 709,418 conservative and 721,358 upper-bound-only pixels, as expected from
+the county tables. Labelling is in progress.
+
 ## 2026-12-06: Nebraska-only raster, web tiles, interactive field map, static map
 
 **Step 0** (`scripts/00_prepare_layers.sh`). Census TIGER 2018 counties downloaded to `raw/tiger2018/`;
