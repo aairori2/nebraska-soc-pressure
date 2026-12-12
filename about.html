@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations, method and sources: Nebraska converted grassland (preliminary)</title>
+<meta name="description" content="Limitations, method and data sources behind the preliminary map of Nebraska grassland converted to cropland, 2016-2024.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#1d1d1b;--mute:#5f5d58;--line:#e3e1dc;--soft:#f6f5f2;--focus:#167d88;color-scheme:light}
+:root[data-theme=dark]{--bg:#141414;--ink:#ecebe8;--mute:#a3a19c;--line:#2e2e2e;--soft:#232323;--focus:#89d1d3;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+a{color:var(--focus)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:28px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 6px}
+p,li{overflow-wrap:anywhere}
+code{font:0.88em "IBM Plex Mono",ui-monospace,monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);min-width:110px}
+.mute{color:var(--mute)}
+</style>
+<script>document.documentElement.dataset.theme = localStorage.getItem('soc-map-theme') || 'light';</script>
+</head>
+<body>
+<main>
+<nav><a href="map.html">← Back to the map</a><a href="#limitations">Limitations</a><a href="#method">Method</a><a href="#sources">Sources</a></nav>
+<h1>About this map</h1>
+<p class="mute">Preliminary proof of concept: Nebraska grassland and pasture converted to cropland, 2016–2024, and the soil carbon on that land.</p>
+<h2 id="limitations">Limitations</h2>
+<p>This is a <strong>preliminary proof of concept</strong>. It estimates how much soil organic carbon (SOC, 0–30 cm) sat on Nebraska land mapped as grassland or pasture in 2013–2015 that was mapped as cropland from 2016–2024. The figures are carbon <strong>exposed to conversion</strong>, not carbon lost or emitted. They are reported as a range, because the analysis cannot yet say where in that range the true value lies. A more rigorous, peer-reviewed study is being developed separately.</p>
+<h3>1. Conversion is inferred from land-cover maps</h3>
+<p>Nobody observed tillage or broken sod. &quot;Converted&quot; means the USGS Annual NLCD land-cover product changed a pixel from grassland (class 71) or pasture/hay (81) to cultivated crops (82) and kept it there.</p>
+<p>Annual NLCD is weakest at exactly this kind of change. Its developers report a 16-class overall accuracy of 64.7 ± 0.5% and describe change-detection accuracy as low (Jin et al., 2026).</p>
+<h3>2. Why the result is a range</h3>
+<p>The <strong>upper bound</strong> (128,736 ha; 5.95 Tg C) counts every pixel that meets the rule. The <strong>conservative</strong> figure (63,821 ha; 2.83 Tg C) keeps only pixels where Annual NLCD's own per-pixel confidence was at least 50 in both 2015 and 2024.</p>
+<p>That confidence layer has no published accuracy assessment, so the 50 cutoff is a judgment call. The gap between the two numbers is a measure of uncertainty, not a confidence interval.</p>
+<h3>3. Hay, alfalfa and fallow can look like conversion</h3>
+<p>Hay and alfalfa stands, and fallow or idle fields, are often rotated with row crops. Studies based on land-cover maps can count that rotation as grassland loss (Kline et al., 2013). Pixels that start as pasture/hay (class 81) are the most exposed to this error. They are 3–7% of the converted area here.</p>
+<h3>4. &quot;Grassland&quot; is not all native prairie</h3>
+<p>The grassland class includes Conservation Reserve Program (CRP) land and other fields that were cropped before. Earlier work in the region could not separate native sod from CRP, hay or pasture (Wright &amp; Wimberly, 2013).</p>
+<p>Nationally, nearly 80% of land leaving CRP in 2013–2016 went into crop production (Bigelow et al., 2020). Previously cropped land holds less carbon than never-plowed prairie, so its share of the carbon total is likely overstated.</p>
+<h3>5. Gross conversion only: no reversion</h3>
+<p>The analysis counts land going from grass to crops. It does not count cropland going back to grass.</p>
+<p>In Nebraska in 2006–2011, about 125,000 ha went from grass to corn/soy, while about 100,000 ha went the other way, for a net loss of about 25,000 ha (Wright &amp; Wimberly, 2013). The net change in 2016–2024 is likely much smaller than the gross figures shown here.</p>
+<h3>6. Year-by-year numbers are not a trend</h3>
+<p>A pixel must stay cropland every year through 2025 to count. Land converted in 2016 has to pass ten straight years, while land converted in 2024 needs only two. A single misclassified year removes a pixel, so early years are likely undercounted relative to late years.</p>
+<p>Read the per-year figures as &quot;detected conversion year&quot;, not as a trend.</p>
+<h3>7. No minimum patch size</h3>
+<p>Single 30 m pixels are counted. Isolated pixels are more likely to be classification noise than real fields. Comparable studies removed patches smaller than about 2 ha (5 acres; Lark et al., 2020).</p>
+<h3>8. Soil carbon comes from a model, not measurements</h3>
+<p>SOC, bulk density and rock fragments come from USDA-NRCS SOLUS100. These are machine-learning predictions on a 100 m grid (Nauman et al., 2024), resampled here to 30 m by nearest neighbour.</p>
+<ul>
+<li>SOLUS publishes lower and upper prediction limits, but this proof of concept does not propagate them. The carbon totals carry soil-map uncertainty that is not shown.</li>
+<li>The storage scale factors were confirmed from the data's value ranges, not yet from the official metadata.</li>
+<li>The predictions do not refer to a single date, so they may not represent soil just before conversion.</li>
+</ul>
+<h3>9. Exposed is not lost</h3>
+<p>How much of the exposed carbon is eventually lost depends on management and time. Nebraska paired sites show about 29% less SOC under long-term arable land than under native prairie in the top 50 cm (Anuo et al.). A temperate meta-analysis gives 36 ± 5% at about 30 cm over roughly 17 years (Poeplau et al., 2011).</p>
+<p>These rates are context only and are not applied to the results.</p>
+<h3>10. Topsoil only</h3>
+<p>Only 0–30 cm is counted. In Nebraska prairie soils, a large share of SOC sits below 50 cm (57–67% at the sites in Anuo et al.), but conversion affects deeper carbon much less.</p>
+<h3>11. The spot check is not an accuracy assessment</h3>
+<p>A 50-point visual check against NAIP aerial imagery and the USDA Cropland Data Layer (25 points per stratum, see below) estimates how many mapped conversions look real. It measures false positives only, not missed conversions. It has wide confidence intervals and usually a single interpreter. A formal, stratified accuracy assessment (Olofsson et al., 2014) is planned for the full study.</p>
+<p><strong>Spot-check result:</strong> <em>in progress; the result will be added here when labelling is finished.</em></p>
+<h3>References</h3>
+<ul>
+<li>Anuo, C. O., et al. Storage and persistence of organic carbon in the upper three meters of soil under arable and native prairie land use. <em>Plant and Soil</em>.</li>
+<li>Bigelow, D., et al. (2020). <em>The Fate of Land in Expiring Conservation Reserve Program Contracts, 2013–16</em>. USDA ERS EIB-215.</li>
+<li>Jin, S., et al. (2026). Annual National Land Cover Database Collection 1.0. <em>Remote Sensing of Environment</em>. <a href="https://doi.org/10.1016/j.rse.2026.115753">https://doi.org/10.1016/j.rse.2026.115753</a></li>
+<li>Kline, K. L., Singh, N., &amp; Dale, V. H. (2013). Cultivated hay and fallow/idle cropland confound analysis of grassland conversion in the Western Corn Belt. <em>PNAS</em>, 110, E2863. <a href="https://doi.org/10.1073/pnas.1306646110">https://doi.org/10.1073/pnas.1306646110</a></li>
+<li>Lark, T. J., Spawn, S. A., Bougie, M., &amp; Gibbs, H. K. (2020). Cropland expansion in the United States produces marginal yields at high costs to wildlife. <em>Nature Communications</em>, 11, 4295. <a href="https://doi.org/10.1038/s41467-020-18045-z">https://doi.org/10.1038/s41467-020-18045-z</a></li>
+<li>Nauman, T. W., et al. (2024). Soil landscapes of the United States (SOLUS). <em>Soil Science Society of America Journal</em>, 88(6), 2046–2065. <a href="https://doi.org/10.1002/saj2.20769">https://doi.org/10.1002/saj2.20769</a></li>
+<li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment</em>, 148, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
+<li>Poeplau, C., et al. (2011). Temporal dynamics of soil organic carbon after land-use change in the temperate zone. <em>Global Change Biology</em>, 17, 2415–2427. <a href="https://doi.org/10.1111/j.1365-2486.2011.02408.x">https://doi.org/10.1111/j.1365-2486.2011.02408.x</a></li>
+<li>Wright, C. K., &amp; Wimberly, M. C. (2013). Recent land use change in the Western Corn Belt threatens grasslands and wetlands. <em>PNAS</em>, 110, 4134–4139. <a href="https://doi.org/10.1073/pnas.1215404110">https://doi.org/10.1073/pnas.1215404110</a></li>
+</ul>
+<h2 id="method">Method</h2>
+<p>Version 0.2 adds up two public maps per Nebraska county. Nothing is fitted or predicted: every number is a sum or product of published layers. The notebook (<code>notebooks/nebraska_soc_conversion.ipynb</code>) and the Code Editor script (<code>gee/nebraska_soc_conversion.js</code>) run the same steps.</p>
+<h3>Settings and why</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>START</code></td>
+<td>2015</td>
+<td>Baseline year; matches the 2015–2025 window of the FAO 2026 assessment</td>
+</tr>
+<tr>
+<td><code>END</code></td>
+<td>2025</td>
+<td>Last Annual NLCD land-cover year in the Earth Engine copy (41 images, 1985–2025)</td>
+</tr>
+<tr>
+<td><code>CONF_END</code></td>
+<td>2024</td>
+<td>Last Annual NLCD confidence year (40 images); found automatically in the notebook</td>
+</tr>
+<tr>
+<td><code>PRE_YEARS</code></td>
+<td>3</td>
+<td>Pixel must be grassland or pasture in each of 2013–2015, so a one-year misclassification cannot start a &quot;conversion&quot;</td>
+</tr>
+<tr>
+<td><code>POST_YEARS</code></td>
+<td>2</td>
+<td>Pixel must stay in crops for at least two years through 2025, so a one-year flip is not counted</td>
+</tr>
+<tr>
+<td><code>CONF_MIN</code></td>
+<td>50 and 0</td>
+<td>Run twice: 50 drops pixels with low land-cover confidence in 2015 or 2024 (conservative); 0 keeps all (upper bound)</td>
+</tr>
+<tr>
+<td><code>SOC_SCALE</code></td>
+<td>1000</td>
+<td>SOLUS stores SOC as % × 1000 (Nebraska median at 0 cm: raw 1121 = 1.12 %)</td>
+</tr>
+<tr>
+<td><code>BD_SCALE</code></td>
+<td>100</td>
+<td>SOLUS stores bulk density as g/cm³ × 100 (median raw 153 = 1.53 g/cm³)</td>
+</tr>
+<tr>
+<td><code>FRAG_SCALE</code></td>
+<td>1</td>
+<td>SOLUS stores rock fragments in whole percent (median 0, max 14 at 1 km)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scales are not documented on the Earth Engine catalog page; they were confirmed from the data on 2026-12-03 and the notebook re-checks them every run (it warns if scaled values fall outside plausible ranges).</p>
+<h3>Step 1. Soil organic carbon stock, 0–30 cm</h3>
+<p>SOLUS100 predicts soil properties <em>at</em> 0, 5, 15 and 30 cm, not for layers. The stock for each layer uses the mean of the carbon densities at its top and bottom (trapezoid rule):</p>
+<ul>
+<li>carbon density at depth <em>d</em> = SOC(<em>d</em>) (%) × fine-earth bulk density(<em>d</em>) (g/cm³) × (1 − rock fragments(<em>d</em>) / 100)</li>
+<li>stock of a layer = (density at top + density at bottom) / 2 × thickness (cm)</li>
+<li>stock 0–30 cm = layer 0–5 + layer 5–15 + layer 15–30</li>
+</ul>
+<p>Units: 1 % × 1 g/cm³ × 1 cm = 1 Mg C/ha. SOLUS bulk density (<code>dbovendry</code>) is for the fine earth (&lt; 2 mm), so multiplying by the fine-earth volume fraction (1 − rock fragments) gives the stock per hectare of whole soil.</p>
+<p><strong>Worked example</strong> (no rock). SOC of 2.0, 1.8, 1.4 and 1.0 % with bulk density of 1.25, 1.30, 1.35 and 1.40 g/cm³:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Densities at top and bottom</th>
+<th>Thickness</th>
+<th>Stock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 cm</td>
+<td>2.50, 2.34</td>
+<td>5 cm</td>
+<td>12.1 Mg C/ha</td>
+</tr>
+<tr>
+<td>5–15 cm</td>
+<td>2.34, 1.89</td>
+<td>10 cm</td>
+<td>21.2 Mg C/ha</td>
+</tr>
+<tr>
+<td>15–30 cm</td>
+<td>1.89, 1.40</td>
+<td>15 cm</td>
+<td>24.7 Mg C/ha</td>
+</tr>
+<tr>
+<td><strong>0–30 cm</strong></td>
+<td></td>
+<td></td>
+<td><strong>≈ 58 Mg C/ha</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result:</strong> state mean 40.7 Mg C/ha (40.8 without the rock correction; Nebraska soils carry almost no rock).</p>
+<h3>Step 2. Grassland and pasture converted to cropland</h3>
+<p>Annual NLCD classes used: 71 grassland/herbaceous, 81 pasture/hay, 82 cultivated crops. A 30 m pixel counts as converted when all four hold:</p>
+<ol>
+<li>It was grassland or pasture in every year 2013–2015.</li>
+<li>It has been in crops without a break from its <strong>conversion year</strong> through 2025. The code finds this by counting back from 2025 while the pixel stays in crops.</li>
+<li>The conversion year is 2024 or earlier (at least two cropped years).</li>
+<li>Land-cover confidence was at least <code>CONF_MIN</code> in both 2015 and 2024.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pixel history</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grass 2013–2016, crops 2017–2025</td>
+<td>Converted in <strong>2017</strong></td>
+</tr>
+<tr>
+<td>Pasture to 2015, crops 2018, pasture 2019, crops 2020–2025</td>
+<td>Converted in <strong>2020</strong>: the unbroken run of crops starts in 2020</td>
+</tr>
+<tr>
+<td>Grass to 2024, crops only in 2025</td>
+<td>Not counted: one cropped year could be a mapping error</td>
+</tr>
+<tr>
+<td>Grass to 2015, crops 2016–2019, grass 2020–2025</td>
+<td>Not counted: it is no longer cropland</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result:</strong> 63,818 ha statewide at <code>CONF_MIN = 50</code>; 128,728 ha at <code>CONF_MIN = 0</code>.</p>
+<h3>Step 3. County totals</h3>
+<p>For each year 2016–2024 two layers are built:</p>
+<ul>
+<li><code>ha_YYYY</code>: hectares converted in that year (pixel area ÷ 10,000)</li>
+<li><code>mg_YYYY</code>: those hectares × the 0–30 cm stock (Mg C)</li>
+</ul>
+<p>Two more split the converted area by its 2015 class: <code>ha_grass</code> and <code>ha_pasture</code>. All are summed within each county at 30 m. <code>soc_stock_mean</code> is the county mean stock at 100 m (SOLUS resolution). SOLUS values are taken at each 30 m pixel's location (nearest 100 m cell).</p>
+<p>The result is exported as one CSV row per county, once per confidence setting. County sums total 63,821 and 128,736 ha, within a few hectares of the statewide figures (pixels on county edges are counted slightly differently). See <code>../data/README.md</code> for the column dictionary and export log.</p>
+<h3>Built-in checks</h3>
+<p>The notebook prints these before the long export, each with the value to expect:</p>
+<ul>
+<li>number of counties (93), land-cover images (41) and confidence images (40)</li>
+<li>whether 2013, 2015 and 2025 land cover and confidence were found, and which confidence year is used</li>
+<li>scaled median surface SOC (1.12 %) and bulk density (1.53 g/cm³), with warnings outside 0.2–5 % and 0.8–1.9 g/cm³</li>
+<li>rock-fragment median, 99th percentile and maximum, and the detected scale</li>
+<li>statewide mean stock (40.7 Mg C/ha; warning outside 15–90) and statewide converted area</li>
+<li>after export: statewide totals, the range of county stocks, and the top 10 counties</li>
+</ul>
+<h3>Limits</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Effect</th>
+<th>Planned fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOLUS shows recent soil, not pre-plow soil</td>
+<td>Totals are carbon <em>on</em> converted land, not carbon released</td>
+<td>State &quot;exposed, not lost&quot; everywhere; later versions model the baseline from RaCA</td>
+</tr>
+<tr>
+<td>Conversion rule needs crops through 2025</td>
+<td>Land plowed then returned to grass, or first cropped in 2025, is missed</td>
+<td>Test alternative rules</td>
+</tr>
+<tr>
+<td>Confidence scores are uncalibrated</td>
+<td>Converted area roughly doubles without the cutoff</td>
+<td>Report both ends (done); compare with Lark et al. 2008–2016 maps</td>
+</tr>
+<tr>
+<td>2025 confidence not yet published</td>
+<td>The confidence check uses 2024 for conversions through 2024</td>
+<td>Switch to 2025 when it reaches Earth Engine</td>
+</tr>
+<tr>
+<td>No statistical uncertainty</td>
+<td>The range reflects one mapping choice, not a confidence interval</td>
+<td>Version 1: spatially correlated posterior draws (see roadmap)</td>
+</tr>
+<tr>
+<td>Pasture/hay vs grassland confusion</td>
+<td>Some &quot;pasture&quot; conversions may be hay rotations</td>
+<td>Reported separately as <code>ha_grass</code> and <code>ha_pasture</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Publisher</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://developers.google.com/earth-engine/datasets/catalog/USDA_SOLUS100_V0">SOLUS100</a></td>
+<td>USDA-NRCS</td>
+<td>Soil organic carbon, bulk density and rock fragments, 100 m</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.5066/P94UXNTS">Annual NLCD</a>, read from a <a href="https://gee-community-catalog.org/projects/annual_nlcd/">community Earth Engine copy</a></td>
+<td>U.S. Geological Survey</td>
+<td>Yearly land cover and its confidence, 30 m</td>
+</tr>
+<tr>
+<td>TIGER 2018 counties</td>
+<td>U.S. Census Bureau</td>
+<td>County and state boundaries</td>
+</tr>
+<tr>
+<td><a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS Imagery Only</a></td>
+<td>U.S. Geological Survey</td>
+<td>Map background only</td>
+</tr>
+</tbody>
+</table></div>
+
+</main>
+</body>
+</html>
