@@ -1,0 +1,17 @@
+{
+  "raster": [
+    "raw/nebraska_converted_fields_30m.tif"
+  ],
+  "seed": 2026,
+  "n_per_stratum": 25,
+  "strata": {
+    "conservative": [
+      11,
+      19
+    ],
+    "upper_only": [
+      1,
+      9
+    ]
+  }
+}
