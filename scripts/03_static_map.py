@@ -25,21 +25,21 @@ GPKG = REPO / 'outputs/boundaries.gpkg'
 FIG_DIR, OUT_DIR = REPO / 'figures', REPO / 'outputs'
 
 # ---- words (edit freely) ------------------------------------------------------------------------
-HEADLINE = 'Nebraska plowed up {ha_k:,} hectares\nof grassland in nine years'
-SUBTITLE = ('Grassland and pasture that became continuously cropped land between 2016 and 2024,\n'
-            'as a share of each 2 km cell. Conservative estimate; counting low-confidence pixels\n'
-            'raises it to {ha_up_k:,} hectares.')
-HERO = '{tg:.1f} million tonnes'
+HEADLINE = '{ha_k:,} to {ha_up_k:,} hectares of Nebraska\ngrassland converted to cropland'
+SUBTITLE = ('Preliminary. Grassland and pasture that became continuously cropped land in 2016–2024.\n'
+            'The map shows the conservative estimate, as a share of each 2 km cell; the higher figure\n'
+            'also counts pixels with low land-cover confidence.')
+HERO = '{tg:.1f}–{tg_up:.1f} million tonnes'
 HERO_TEXT = ('of soil organic carbon in the top 30 cm sits\non that land: carbon exposed to conversion,\n'
              'not measured loss')
 LEGEND_TITLE, LEGEND_SUB = 'Land converted', 'share of each 2 km cell, 2016–2024'
 INSET_COUNTY = 'Cherry'                          # the inset shows the densest window inside this county
 INSET_TITLE = '{county} County,\nin the Sandhills'
-INSET_SUB = ('{ha:,} hectares converted county-wide, on\nsandy soils holding {stock:.0f} Mg C/ha (state: {state:.0f}).\n'
+INSET_SUB = ('{ha:,} hectares converted (conservative), on\nsandy soils holding {stock:.0f} Mg C/ha (state: {state:.0f}).\n'
              'In this window: mostly centre-pivot circles.')
-SOURCE = ('Source: USGS Annual NLCD; USDA-NRCS SOLUS100; US Census TIGER 2018. Conservative run: land-cover '
-          'confidence at least 50\nin 2015 and 2024. Analysis and map: Aldi Airori · '
-          'github.com/aairori2/nebraska-soc-pressure')
+SOURCE = ('Preliminary proof of concept; limitations are listed on the interactive map\'s website. Conservative: '
+          'land-cover confidence at least\n50 in 2015 and 2024. Source: USGS Annual NLCD; USDA-NRCS SOLUS100; '
+          'US Census TIGER 2018. Analysis and map: Aldi Airori')
 STATE_MEAN_STOCK = 40.7                          # Mg C/ha, all Nebraska land (notebook step 4)
 
 # ---- design -------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ def main():
     c50 = pd.read_csv(REPO / 'data/nebraska_soc_conversion.csv')
     c0 = pd.read_csv(REPO / 'data/nebraska_soc_conversion_conf0.csv')
     ha, mg = c50.filter(regex=r'^ha_2').sum().sum(), c50.filter(regex=r'^mg_2').sum().sum()
-    ha_up = c0.filter(regex=r'^ha_2').sum().sum()
+    ha_up, mg_up = c0.filter(regex=r'^ha_2').sum().sum(), c0.filter(regex=r'^mg_2').sum().sum()
     row = c50[c50.NAME == INSET_COUNTY].iloc[0]
     county_ha, county_stock = row.filter(regex=r'^ha_2').sum(), row.soc_stock_mean
 
@@ -112,9 +112,9 @@ def main():
     # ---- page
     plt.rcParams.update({'font.family': SANS, 'text.color': INK, 'svg.fonttype': 'none', 'axes.unicode_minus': False})
     fig = plt.figure(figsize=FIGSIZE, dpi=200, facecolor='white')
-    fig.text(L, 0.962, HEADLINE.format(ha_k=int(round(ha, -3))), va='top', family=SERIF, weight='bold',
-             size=34, linespacing=1.0)
-    fig.text(L, 0.86, SUBTITLE.format(ha_up_k=int(round(ha_up, -3))), va='top', size=12.5, color=BODY,
+    fig.text(L, 0.962, HEADLINE.format(ha_k=int(round(ha, -3)), ha_up_k=int(round(ha_up, -3))), va='top', family=SERIF, weight='bold',
+             size=31, linespacing=1.0)
+    fig.text(L, 0.86, SUBTITLE, va='top', size=12.5, color=BODY,
              linespacing=1.3)
 
     # main map
@@ -137,7 +137,7 @@ def main():
     ax.set_aspect('equal'); ax.axis('off')
 
     # row 1: hero number (left) and legend band (right)
-    fig.text(L, 0.368, HERO.format(tg=mg / 1e6), family=SERIF, weight='bold', size=28, color=HERO_INK, va='top')
+    fig.text(L, 0.368, HERO.format(tg=mg / 1e6, tg_up=mg_up / 1e6), family=SERIF, weight='bold', size=28, color=HERO_INK, va='top')
     fig.text(L, 0.325, HERO_TEXT, size=12, va='top', color=BODY, linespacing=1.3)
     lx, sw_w = 0.56, 0.074
     fig.text(lx, 0.368, LEGEND_TITLE, family=SERIF, weight='bold', size=16, va='top')

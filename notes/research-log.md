@@ -13,6 +13,10 @@ links to Limitations. Repository links replaced by on-site links. No change to m
 including when the spot-check result is added. **`figures/map_preview.png` (new)** is the link-preview
 image (`scripts/05_preview_image.py`).
 
+**Static map** re-rendered with new wording: "converted to cropland" instead of "plowed up", both ends
+of the range in the headline and carbon figure, "Preliminary" in the subtitle and footer, repository
+address removed. The map data are unchanged (identical 2 km density grid).
+
 **Checks.** Script syntax, local links and anchors pass. Not yet viewed in a browser.
 
 ## 2026-12-07: Dependencies and spot-check sample
